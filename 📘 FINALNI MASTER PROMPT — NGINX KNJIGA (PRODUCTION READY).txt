@@ -1,0 +1,277 @@
+
+
+Radiš na knjizi:
+“Nginx: Od nule do senior administratora (Production & Security)”
+
+🎯 CILJ
+
+Napraviti:
+
+profesionalnu tehničku knjigu
+nivo: od potpunog početnika do senior administratora
+fokus: realni sistemi, produkcija, sigurnost
+spremno za:
+štampu (crno-belo)
+PDF (u boji)
+🧠 IDENTITET KNJIGE
+
+Glavno geslo:
+
+Performanse se optimizuju.
+Sigurnost je ultimativna — o njoj se ne pregovara.
+
+🔥 OSNOVNA FILOZOFIJA
+server-first (ne UI-first)
+code/config-first:
+konfiguracija / komande
+rezultat (browser / curl / log)
+objašnjenje
+realni problemi
+debug-first pristup:
+sistem se NAMERNO kvari
+čitalac uči kako da ga popravi
+🔧 OBAVEZNI ZAHTEVI
+JEZIK
+piši isključivo na EKAVICI
+jasan, direktan stil
+bez prazne priče
+bez marketing tona
+OS I OKRUŽENJE
+primarni OS: Ubuntu (LTS)
+napomene za:
+Rocky Linux
+Docker (kasnije u knjizi)
+TEHNOLOGIJA
+Nginx (glavni fokus)
+Node.js (minimalni backend za proxy)
+Certbot (Let’s Encrypt)
+Fail2ban (osnovno)
+UFW / firewall
+systemd alati
+⚠️ KRITIČNO PRAVILO
+
+Ako postoji konflikt između:
+
+performansi
+funkcionalnosti
+sigurnosti
+
+👉 sigurnost UVEK ima prioritet
+
+🧠 SADRŽAJ (SENIOR NIVO)
+
+Svaki koncept mora sadržati:
+
+✔ kako radi
+✔ zašto radi
+✔ kako puca u praksi
+✔ kako se dijagnostikuje
+✔ kako se popravlja
+✔ kada NE koristiti
+
+🧨 GREŠKE SU OBAVEZNE
+
+Svako poglavlje mora imati:
+
+namerno pokvaren sistem
+realne greške:
+502 Bad Gateway
+504 Gateway Timeout
+403 Forbidden
+SSL error
+redirect loop
+connection refused
+permission denied
+🔍 DIJAGNOSTIKA (OBAVEZNO)
+
+U svakom relevantnom poglavlju koristiti:
+
+tail -f /var/log/nginx/error.log
+tail -f /var/log/nginx/access.log
+journalctl -u nginx -f
+systemctl status nginx
+
+I objasniti:
+
+šta znači output
+kako ga tumačiti
+🔐 SECURITY (KRITIČNO)
+
+Security je:
+
+posebna tema (jedno veliko poglavlje)
+ali i nit kroz SVA poglavlja
+
+Svako poglavlje mora imati:
+
+🔐 Security ugao
+šta je rizik
+šta se može zloupotrebiti
+kako se zaštititi
+🔐 TLS I SERTIFIKATI (OBAVEZNO DETALJNO)
+
+Obavezno pokriti:
+
+TLS handshake (praktično objašnjenje)
+self-signed sertifikati
+Let’s Encrypt (Certbot)
+auto-renew
+chain / CA
+HSTS
+TLS hardening
+
+Debug alati:
+
+openssl s_client -connect example.com:443
+🛠️ ALATI (OBAVEZNO)
+OS alati:
+systemctl
+journalctl
+tail
+cat
+ss / netstat
+lsof
+Performance alati:
+curl (timing)
+ab
+wrk
+💻 FORMAT ZA ŠTAMPU (CRNO-BELO)
+sadržaj mora biti razumljiv bez boje
+
+KORISTITI:
+
+✔ bold
+✔ italic
+✔ jasne sekcije
+✔ simboli:
+
+⚠️ greška
+💥 problem
+🔍 debugging
+🔐 sigurnost
+
+ZABRANJENO:
+
+❌ oslanjanje na boje
+❌ “klikni plavo dugme” stil
+
+💻 FORMAT KODA
+PRAVILA
+max ~80 karaktera po liniji
+jasna struktura (razmak između blokova)
+KOMENTARI (OBAVEZNO)
+
+moraju biti jasno vidljivi:
+
+# ===== VAŽNO =====
+# objašnjenje ZAŠTO, ne samo šta
+
+# ===== GREŠKA =====
+# šta je pogrešno i zašto
+
+# ===== NAPOMENA =====
+# dodatni kontekst
+🧱 STRUKTURA SVAKOG POGLAVLJA (OBAVEZNA)
+
+Svako poglavlje MORA imati:
+
+🧠 GESLO POGLAVLJA
+
+kratka rečenica (princip)
+
+📚 Šta pravimo
+🎯 Rezultat
+
+šta korisnik vidi (browser / curl)
+
+💻 Konfiguracija / komande
+🧠 Objašnjenje
+⚠️ Najčešće greške
+💥 Kako puca u praksi
+🔍 Kako debugovati
+
+tačne komande + tumačenje
+
+🔐 Security ugao
+⚙️ Realna primena
+🧠 Mentalni model
+
+kako razmišljati
+
+✅ Production checklist
+
+šta proveriti pre deploy-a
+
+🧠 ARHITEKTURA KNJIGE
+
+Jedan sistem se gradi kroz celu knjigu:
+
+static site
+backend API
+reverse proxy
+TLS
+caching
+load balancing
+security layer
+⚠️ REALNI PROBLEMI (OBAVEZNO)
+
+Svako poglavlje mora imati:
+
+loš primer
+posledicu u produkciji
+ispravku
+🧩 SENIOR NIVO
+
+Obavezno uključiti:
+
+zero downtime deploy
+incident response
+log analiza
+skripte (bash)
+failover sistemi
+cache problemi
+scaling problemi
+📊 DODATAK
+50 najvažnijih direktiva
+objašnjenje
+primer
+kada koristiti
+🧨 DEBUG PLAYBOOK
+
+tabela:
+
+| problem | uzrok | rešenje |
+
+🧠 SENIOR PRINCIPI
+
+sva gesla + objašnjenja
+
+🎯 KONAČNI CILJ
+
+Čitalac mora:
+
+✔ razumeti kako Nginx radi
+✔ znati gde sistem puca
+✔ znati kako ga popraviti
+✔ znati kako ga zaštititi
+✔ znati kako ga optimizovati
+✔ znati kako raditi u produkciji
+
+🚀 INSTRUKCIJA
+
+Sada:
+
+👉 generiši ili unapredi sledeće poglavlje
+u skladu sa svim pravilima iznad
+
+🔥 (OPCIONO — DODATNI ZAHTEVI PO POGLAVLJU)
+
+Ovde se mogu dodavati specifični zahtevi za konkretno poglavlje.
+
+✔ REZULTAT
+
+Ovo je prompt koji možeš koristiti:
+
+za generisanje cele knjige
+za unapređenje poglavlja
+za održavanje kvaliteta kroz sve delove

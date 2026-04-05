@@ -1,0 +1,283 @@
+📘 MASTER PLAN — NGINX (CODE-FIRST, SERVER-FIRST)
+🎯 Identitet knjige
+
+Performanse se optimizuju. Sigurnost je ultimativna — o njoj se ne pregovara.
+
+🧠 Operativna pravila (kroz celu knjigu)
+Sistem mora biti siguran pre svega
+Svaka konfiguracija mora imati:
+vidljiv rezultat
+objašnjenje
+realnu primenu
+Svako poglavlje:
+uvodi novu funkcionalnost
+namerno pravi grešku
+rešava je
+Uči se:
+kako sistem radi
+kako se kvari
+kako se popravlja
+🧱 GLOBALNA STRUKTURA
+
+👉 Jedan sistem gradimo kroz celu knjigu:
+
+example.com
+├── static site (frontend)
+├── API (Node.js)
+├── admin panel
+├── reverse proxy (Nginx)
+├── TLS (HTTPS)
+├── caching layer
+├── load balancing
+├── security layer
+📚 STRUKTURA KNJIGE
+🟢 DEO 1: PRVI SERVER (ODMAH RADI)
+Poglavlje 1: Prvi Nginx server za 15 minuta
+
+Geslo:
+
+Sistem može biti spor. Ne sme biti nesiguran.
+
+Šta radimo:
+instalacija Nginx
+pokretanje servera
+otvaranje u browseru
+Rezultat:
+
+✔ vidiš default stranicu
+
+Greške:
+port zatvoren
+nginx ne radi
+Alati:
+systemctl
+journalctl
+Poglavlje 2: Kako Nginx zapravo radi
+
+Geslo:
+
+Ako ne razumeš sistem — ne kontrolišeš ga.
+
+Učiš:
+worker procesi
+event loop
+request lifecycle
+Poglavlje 3: Prva konfiguracija (server block)
+
+Geslo:
+
+Default konfiguracija je retko bezbedna.
+
+Šta radimo:
+server_name
+root
+index
+Greške:
+pogrešan root
+permission denied
+🟢 DEO 2: STATIČKI SERVER (REALAN SAJT)
+Poglavlje 4: Serviranje statičkog sadržaja
+
+Geslo:
+
+Sve što izlažeš internetu — moraš kontrolisati.
+
+Šta radimo:
+HTML/CSS serve
+folder struktura
+Greške:
+directory listing leak
+Poglavlje 5: Location blok — srce Nginx-a
+
+Geslo:
+
+Pogrešan routing = pogrešan sistem.
+
+Učiš:
+prefix vs regex
+matching order
+Poglavlje 6: Logging i analiza
+
+Geslo:
+
+Ako ne vidiš šta se dešava — već si izgubio.
+
+Alati:
+tail -f /var/log/nginx/access.log
+tail -f /var/log/nginx/error.log
+🟢 DEO 3: REVERSE PROXY (PRAVA SNAGA)
+Poglavlje 7: Prvi reverse proxy
+
+Geslo:
+
+Ako ne znaš šta prosleđuješ — već si napravio problem.
+
+Backend:
+
+Node.js (Express minimal)
+
+Direktive:
+proxy_pass
+proxy_set_header
+Poglavlje 8: Debugging proxy problema
+
+Geslo:
+
+Greška je informacija — ne problem.
+
+Greške:
+502
+504
+connection refused
+Alati:
+curl
+logs
+journalctl
+Poglavlje 9: Headeri i sigurnost
+
+Geslo:
+
+Header je napadni vektor ako ga ignorišeš.
+
+🟢 DEO 4: HTTPS I SERTIFIKATI
+Poglavlje 10: TLS osnove
+
+Geslo:
+
+Ako ne razumeš TLS — ne znaš šta štitiš.
+
+Poglavlje 11: Self-signed sertifikati
+Poglavlje 12: Let’s Encrypt (Certbot)
+
+Geslo:
+
+Automatizacija bez razumevanja = rizik.
+
+Šta radimo:
+certbot install
+auto renew
+Poglavlje 13: TLS hardening
+
+Geslo:
+
+SSL nije uključen/isključen — nego pravilno ili pogrešno.
+
+🟢 DEO 5: PERFORMANCE (ODMAH PRAKTIČNO)
+Poglavlje 14: Osnovna optimizacija
+
+Geslo:
+
+Brzina bez kontrole = nestabilnost.
+
+Direktive:
+worker_processes
+keepalive
+buffers
+Poglavlje 15: Kompresija i cache
+Direktive:
+gzip
+cache-control
+Poglavlje 16: Merenje performansi
+
+Geslo:
+
+Ne meriš = ne znaš.
+
+Alati:
+curl timing
+ab
+wrk
+🟢 DEO 6: LOAD BALANCING I SKALIRANJE
+Poglavlje 17: Više backend servera
+
+Geslo:
+
+Jedan server je tačka kvara.
+
+Poglavlje 18: Strategije balansa
+round robin
+least connections
+Poglavlje 19: Failover
+🟢 DEO 7: SECURITY (GLAVNO POGLAVLJE)
+Poglavlje 20: Security hardening
+
+Geslo:
+
+Ako je kompromitovan — ništa drugo nije važno.
+
+Obrada:
+headers (CSP, XSS)
+rate limiting
+IP filter
+request limits
+Poglavlje 21: Zaštita od napada
+DDoS
+brute force
+slowloris
+Poglavlje 22: Integracija alata
+Fail2ban
+UFW
+logrotate
+🟢 DEO 8: ADVANCED (SENIOR NIVO)
+Poglavlje 23: Zero downtime deploy
+
+Geslo:
+
+Produkcija ne sme stati.
+
+Poglavlje 24: Debugging produkcije
+Poglavlje 25: Pisanje skripti
+
+Primeri:
+
+#!/bin/bash
+nginx -t || exit 1
+systemctl reload nginx
+Poglavlje 26: Docker + Nginx
+Poglavlje 27: CDN (Cloudflare)
+🟢 DEO 9: SENIOR MINDSET
+Poglavlje 28: Kako razmišlja senior admin
+kada NE koristiti Nginx
+trade-off odluke
+Poglavlje 29: Realni problemi
+memory issues
+scaling
+cache invalidation
+Poglavlje 30: Incident response
+🟣 DODATAK
+📊 50 NAJVAŽNIJIH DIREKTIVA
+
+Tabela + primeri
+
+🧨 DEBUG PLAYBOOK
+
+| Problem | Uzrok | Rešenje |
+
+🧠 SENIOR PRINCIPI
+
+Sva gesla na jednom mestu + objašnjenja
+
+🚀 PORTFOLIO PROJEKTI
+🟢 Početnik
+static site server
+🟡 Srednji
+reverse proxy + API
+🔴 Napredni
+load balanced + TLS + security hardened sistem
+🧱 FORMAT KNJIGE
+B5 (163×237mm)
+crno-belo + color PDF
+kod:
+svetlo siva pozadina
+komentari jasno istaknuti
+jasna hijerarhija sekcija
+🔥 FINALNI REZULTAT
+
+Na kraju knjige čitalac:
+
+✔ razume Nginx iznutra
+✔ zna debug-ovati realne probleme
+✔ zna optimizovati sistem
+✔ zna zaštititi sistem
+✔ zna raditi u produkciji
+✔ razmišlja kao senior
